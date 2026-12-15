@@ -1,0 +1,241 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  display: flex;
+  align-items: center;
+  min-height: min(88vh, 760px);
+  padding-block: calc(var(--header-height) + 4rem) 5rem;
+  background:
+    linear-gradient(100deg, rgb(11 18 32 / 0.94) 0%, rgb(11 18 32 / 0.78) 45%, rgb(11 18 32 / 0.5) 100%),
+    url("/admin.png") center / cover;
+  color: white;
+  overflow: hidden;
+}
+
+.hero-content {
+  max-width: 640px;
+}
+
+.hero .eyebrow {
+  color: #6ee7b7;
+}
+
+.hero h1 {
+  color: white;
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.hero-lead {
+  max-width: 540px;
+  margin-top: 1.25rem;
+  color: rgb(255 255 255 / 0.8);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Offerings ---------- */
+
+.offerings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offering-card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.25rem 1.5rem;
+  color: var(--navy-900);
+  font-weight: 500;
+}
+
+.offering-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+/* ---------- Reviews ---------- */
+
+.carousel {
+  overflow: hidden;
+  padding-block: 0.5rem 1.5rem;
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: scroll-reviews 45s linear infinite;
+}
+
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+.review-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-card {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 340px;
+  margin-inline: 0.75rem;
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+}
+
+.review-stars {
+  color: var(--star);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+}
+
+.review-stars-empty {
+  color: var(--slate-200);
+}
+
+.review-comment {
+  flex: 1;
+  margin: 0;
+  color: var(--navy-900);
+  font-size: 1.0625rem;
+}
+
+.review-name {
+  color: var(--slate-500);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@keyframes scroll-reviews {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .carousel-track {
+    animation: none;
+  }
+}
+
+/* ---------- Call to action ---------- */
+
+.cta-band {
+  padding-block: 4.5rem;
+  background: var(--navy-900);
+  color: white;
+}
+
+.cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.cta-band h2 {
+  color: white;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.cta-band p {
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 1.0625rem;
+}
+
+/* ---------- Contact ---------- */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 4rem;
+}
+
+.contact-details {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+}
+
+.contact-details dt {
+  color: var(--slate-500);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-details dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.contact-details a {
+  color: var(--navy-900);
+  text-decoration: none;
+}
+
+.contact-details a:hover {
+  color: var(--accent);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 860px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .review-card {
+    width: 280px;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
+  }
+}
